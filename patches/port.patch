@@ -1,0 +1,175 @@
+--- a/include/pnl_lst.h
++++ b/include/pnl_lst.h
+@@ -96 +95,0 @@
+-    int append_line(const char*, long);
+--- a/include/rge_fio.h
++++ b/include/rge_fio.h
+@@ -13 +13 @@
+-void __cdecl rge_write_uncompressed(int handle, void* data, int size);
++void __cdecl rge_write_uncompressed(int handle, const void* data, int size);
+@@ -16 +16 @@
+-void __cdecl rge_write(int handle, void* data, int size);
++void __cdecl rge_write(int handle, const void* data, int size);
+--- a/src/Command.cpp
++++ b/src/Command.cpp
+@@ -1116 +1116 @@
+-            const char* name = obj != 0 ? obj->master_obj->name : "X";
++            const char* name = obj != 0 ? obj->master_obj->name : (char*) "X";
+@@ -1418 +1418 @@
+-    char* name = obj != 0 ? obj->master_obj->name : "X";
++    char* name = obj != 0 ? obj->master_obj->name : (char*) "X";
+--- a/src/Dib.cpp
++++ b/src/Dib.cpp
+@@ -1315 +1315 @@
+-extern "C" static void __cdecl memmove(unsigned char* d, unsigned char* s, long len) {
++static void __cdecl dib_memmove(unsigned char* d, unsigned char* s, long len) {
+--- a/src/Picture.cpp
++++ b/src/Picture.cpp
+@@ -13 +13 @@
+-extern void __cdecl rge_write(int handle, void* data, int size);
++extern void __cdecl rge_write(int handle, const void* data, int size);
+--- a/src/Res_file.cpp
++++ b/src/Res_file.cpp
+@@ -77 +76,0 @@
+-            __asm int 3
+--- a/src/aiemomod.cpp
++++ b/src/aiemomod.cpp
+@@ -5 +5 @@
+-void __cdecl rge_write(int file, void* data, int size);
++void __cdecl rge_write(int file, const void* data, int size);
+--- a/src/aipbook.cpp
++++ b/src/aipbook.cpp
+@@ -37 +37 @@
+-extern void rge_write(int file, void* data, int size);
++extern void rge_write(int file, const void* data, int size);
+--- a/src/aiuaimod.cpp
++++ b/src/aiuaimod.cpp
+@@ -64 +64 @@
+-void __cdecl rge_write(int fd, void* data, int size);
++void __cdecl rge_write(int fd, const void* data, int size);
+--- a/src/asprite.cpp
++++ b/src/asprite.cpp
+@@ -6 +6 @@
+-extern void __cdecl rge_write(int handle, void* buffer, int size);
++extern void __cdecl rge_write(int handle, const void* buffer, int size);
+--- a/src/color.cpp
++++ b/src/color.cpp
+@@ -10 +10 @@
+-extern void __cdecl rge_write(int fd, void* data, int size);
++extern void __cdecl rge_write(int fd, const void* data, int size);
+--- a/src/effects.cpp
++++ b/src/effects.cpp
+@@ -8 +8 @@
+-void __cdecl rge_write(int fd, void* buf, int size);
++void __cdecl rge_write(int fd, const void* buf, int size);
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -45 +45 @@
+-    info.check_multi_copies = 1;
++    info.check_multi_copies = 0;
+--- a/src/map.cpp
++++ b/src/map.cpp
+@@ -25 +25 @@
+-void __cdecl rge_write(int file, void* data, int size);
++void __cdecl rge_write(int file, const void* data, int size);
+--- a/src/music.cpp
++++ b/src/music.cpp
+@@ -6,0 +7 @@
++#include "../port/guest/host.h"
+@@ -279,4 +280,2 @@
+-            if (this->mixer_open == 0) {
+-                return;
+-            }
+-            break;
++            h_music(4, 0, volume_in + 10000);
++            return;
+--- a/src/obj_list.cpp
++++ b/src/obj_list.cpp
+@@ -496 +496 @@
+-extern void rge_write(int file, void* data, int size);
++extern void rge_write(int file, const void* data, int size);
+--- a/src/player.cpp
++++ b/src/player.cpp
+@@ -42 +42 @@
+-void rge_write(int file, void* buffer, int size);
++void rge_write(int file, const void* buffer, int size);
+--- a/src/pnl_edit.cpp
++++ b/src/pnl_edit.cpp
+@@ -353 +353 @@
+-                if (brush != 0 && (void*) (lParam & 0xFFFF) == edit_window) {
++                if (brush != 0 && (void*) lParam == edit_window) {
+--- a/src/rge_fio.cpp
++++ b/src/rge_fio.cpp
+@@ -14 +14 @@
+-extern "C" int __cdecl deflate_data(void* state, void* source, int size, int flush);
++extern "C" int __cdecl deflate_data(void* state, const void* source, int size, int flush);
+@@ -132 +132 @@
+-void __cdecl rge_write_uncompressed(int handle, void* data, int size) {
++void __cdecl rge_write_uncompressed(int handle, const void* data, int size) {
+@@ -205 +205 @@
+-void __cdecl rge_write(int handle, void* data, int size) {
++void __cdecl rge_write(int handle, const void* data, int size) {
+--- a/src/scenario.cpp
++++ b/src/scenario.cpp
+@@ -21 +21 @@
+-void __cdecl rge_write_uncompressed(int fd, void* buffer, int count);
++void __cdecl rge_write_uncompressed(int fd, const void* buffer, int count);
+@@ -23 +23 @@
+-void __cdecl rge_write(int fd, void* buffer, int count);
++void __cdecl rge_write(int fd, const void* buffer, int count);
+@@ -31 +31 @@
+-    this->checksum = time(0);
++    this->checksum = time((long*) 0);
+--- a/src/tact_tek.cpp
++++ b/src/tact_tek.cpp
+@@ -12 +12 @@
+-void __cdecl rge_write(int handle, void* buffer, int count);
++void __cdecl rge_write(int handle, const void* buffer, int count);
+--- a/src/taiinfmd.cpp
++++ b/src/taiinfmd.cpp
+@@ -158 +158 @@
+-    for (k = 0; k < 4; k++) {
++    for (int k = 0; k < 4; k++) {
+@@ -610 +610 @@
+-void rge_write(int file, void* data, int size);
++void rge_write(int file, const void* data, int size);
+--- a/src/taistrmd.cpp
++++ b/src/taistrmd.cpp
+@@ -1005 +1005 @@
+-void __cdecl rge_write(int fd, void* data, int size);
++void __cdecl rge_write(int fd, const void* data, int size);
+--- a/src/tcommand.cpp
++++ b/src/tcommand.cpp
+@@ -542 +542 @@
+-extern "C" TDebuggingLog* L;
++extern TDebuggingLog* L;
+--- a/src/tech.cpp
++++ b/src/tech.cpp
+@@ -16 +16 @@
+-void __cdecl rge_write(int file, void* data, int size);
++void __cdecl rge_write(int file, const void* data, int size);
+--- a/src/tribegam.cpp
++++ b/src/tribegam.cpp
+@@ -94,0 +95,4 @@
++
++
++
++
+@@ -4239 +4243 @@
+-extern "C" int restore_mouse_after_paint; // 62C55Ch
++extern int restore_mouse_after_paint; // 62C55Ch
+--- a/src/vis_unit.cpp
++++ b/src/vis_unit.cpp
+@@ -14 +14 @@
+-extern void rge_write(int handle, void* buffer, int size);
++extern void rge_write(int handle, const void* buffer, int size);
+--- a/src/visible.cpp
++++ b/src/visible.cpp
+@@ -147 +147 @@
+-void __cdecl rge_write(int handle, void* buffer, int count);
++void __cdecl rge_write(int handle, const void* buffer, int count);
+--- a/src/zone_map.cpp
++++ b/src/zone_map.cpp
+@@ -6 +6 @@
+-void rge_write(int file, void* data, int size);
++void rge_write(int file, const void* data, int size);
